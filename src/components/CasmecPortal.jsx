@@ -1,0 +1,324 @@
+import React, { useEffect, useState } from "react";
+
+const API_URL = "http://127.0.0.1:8787/api/casmec";
+
+function formatStatus(status) {
+  return status.toLowerCase().replaceAll("_", " ");
+}
+
+function PortalDialog({ dialogRef, onClose }) {
+  const [credentials, setCredentials] = useState({ username: "", password: "" });
+  const [session, setSession] = useState(null);
+  const [dashboard, setDashboard] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [apiOnline, setApiOnline] = useState(null);
+
+  useEffect(() => {
+    fetch(`${API_URL}/status`)
+      .then((response) => {
+        if (!response.ok) throw new Error("CASMEC API is unavailable.");
+        return response.json();
+      })
+      .then((data) => setApiOnline(data.database === "connected"))
+      .catch(() => setApiOnline(false));
+  }, []);
+
+  const signIn = async (event) => {
+    event.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      const response = await fetch(`${API_URL}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(credentials),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Sign-in failed.");
+
+      const dashboardResponse = await fetch(`${API_URL}/dashboard`, {
+        headers: { Authorization: `Bearer ${data.token}` },
+      });
+      const dashboardData = await dashboardResponse.json();
+      if (!dashboardResponse.ok) throw new Error(dashboardData.error || "Could not load CASMEC data.");
+
+      setSession(data);
+      setDashboard(dashboardData);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const signOut = () => {
+    if (session?.token) {
+      fetch(`${API_URL}/logout`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${session.token}` },
+      }).catch(() => {});
+    }
+    setSession(null);
+    setDashboard(null);
+    setCredentials({ username: "", password: "" });
+  };
+
+  return (
+    <dialog
+      className="casmec-dialog"
+      ref={dialogRef}
+      aria-labelledby="casmec-dialog-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === dialogRef.current) dialogRef.current.close();
+      }}
+    >
+      <div className="casmec-shell">
+        <header className="casmec-header">
+          <div className="casmec-brand">
+            <span className="casmec-mark">C</span>
+            <span>
+              <strong>CASMEC</strong>
+              <small>HOSPITAL MANAGEMENT RECORD SYSTEM</small>
+            </span>
+          </div>
+          <div className="casmec-header-actions">
+            <span className={`casmec-api-status${apiOnline ? " is-online" : ""}`}>
+              <i /> {apiOnline === null ? "CHECKING MYSQL" : apiOnline ? "MYSQL CONNECTED" : "API OFFLINE"}
+            </span>
+            {session && (
+              <button type="button" onClick={signOut}>Sign out</button>
+            )}
+            <button className="casmec-close" type="button" onClick={() => dialogRef.current.close()} aria-label="Close CASMEC">
+              ×
+            </button>
+          </div>
+        </header>
+
+        {!session ? (
+          <div className="casmec-login-layout">
+            <section className="casmec-welcome">
+              <span className="casmec-overline">LIVE DATABASE PREVIEW</span>
+              <h2 id="casmec-dialog-title">A secure view of<br />clinic operations.</h2>
+              <p>
+                Sign in with a role-specific account to see real data from the MySQL-backed CASMEC system.
+              </p>
+              <div className="casmec-feature-line">
+                <span>ROLE-BASED ACCESS</span>
+                <span>MYSQL 9</span>
+                <span>LIVE RECORDS</span>
+              </div>
+            </section>
+
+            <section className="casmec-login-card">
+              <span className="casmec-overline">WELCOME BACK</span>
+              <h3>Sign in to CASMEC</h3>
+              <p>Use the account you created in the CASMEC desktop app.</p>
+
+              <form onSubmit={signIn}>
+                <label>
+                  Username
+                  <input
+                    value={credentials.username}
+                    onChange={(event) => setCredentials((current) => ({ ...current, username: event.target.value }))}
+                    autoComplete="username"
+                    required
+                  />
+                </label>
+                <label>
+                  Password
+                  <input
+                    type="password"
+                    value={credentials.password}
+                    onChange={(event) => setCredentials((current) => ({ ...current, password: event.target.value }))}
+                    autoComplete="current-password"
+                    required
+                  />
+                </label>
+                {error && <p className="casmec-error">{error}</p>}
+                <button className="casmec-primary" type="submit" disabled={loading || apiOnline === false}>
+                  {loading ? "Connecting…" : "Open my dashboard"} <span>↗</span>
+                </button>
+              </form>
+            </section>
+          </div>
+        ) : (
+          <CasmecDashboard user={session.user} dashboard={dashboard} onSignOut={signOut} />
+        )}
+      </div>
+    </dialog>
+  );
+}
+
+function CasmecDashboard({ user, dashboard, onSignOut }) {
+  const roleLabel = {
+    ADMIN_FRONTDESK: "Admin / Front Desk",
+    DOCTOR: "Doctor",
+    PATIENT: "Patient",
+  }[user.role];
+
+  return (
+    <div className="casmec-dashboard">
+      <aside className="casmec-sidebar">
+        <span className="casmec-role">{roleLabel.toUpperCase()}</span>
+        <nav>
+          <button className="is-active" type="button">Overview</button>
+          <button type="button">Appointments</button>
+          {user.role === "ADMIN_FRONTDESK" && <button type="button">Patient registry</button>}
+          {user.role === "ADMIN_FRONTDESK" && <button type="button">Doctors</button>}
+          {user.role === "PATIENT" && <button type="button">My records</button>}
+        </nav>
+        <p>Role-based access<br />MySQL-backed records</p>
+      </aside>
+
+      <main className="casmec-main">
+        <div className="casmec-dashboard-heading">
+          <div>
+            <span className="casmec-overline">LIVE {roleLabel.toUpperCase()} VIEW</span>
+            <h2>Welcome back, {user.displayName}</h2>
+            <p>Values below are read directly from the CASMEC database.</p>
+          </div>
+          <button type="button" onClick={onSignOut}>Sign out</button>
+        </div>
+
+        {user.role === "ADMIN_FRONTDESK" && <AdminView dashboard={dashboard} />}
+        {user.role === "DOCTOR" && <AppointmentsView appointments={dashboard.appointments} />}
+        {user.role === "PATIENT" && <PatientView dashboard={dashboard} />}
+      </main>
+    </div>
+  );
+}
+
+function AdminView({ dashboard }) {
+  const summary = dashboard.summary;
+  return (
+    <>
+      <div className="casmec-metrics">
+        <Metric label="Registered patients" value={summary.patientCount} note="Active patient accounts" />
+        <Metric label="Doctor accounts" value={summary.doctorCount} note="Active doctor profiles" />
+        <Metric label="Requested" value={summary.requestedCount} note="Need front-desk review" />
+        <Metric label="Today" value={summary.todayCount} note="Confirmed or checked in" />
+      </div>
+      <AppointmentsView appointments={dashboard.appointments} />
+      <div className="casmec-data-grid">
+        <DataTable
+          title="Patient registry"
+          columns={["Patient", "Username", "Date of birth", "Phone"]}
+          rows={dashboard.patients.map((patient) => [
+            patient.fullName,
+            patient.username,
+            patient.dateOfBirth || "Not set",
+            patient.phone || "Not set",
+          ])}
+        />
+        <DataTable
+          title="Doctor accounts"
+          columns={["Doctor", "Specialization"]}
+          rows={dashboard.doctors.map((doctor) => [doctor.displayName, doctor.specialization])}
+        />
+      </div>
+    </>
+  );
+}
+
+function PatientView({ dashboard }) {
+  return (
+    <>
+      <AppointmentsView appointments={dashboard.appointments} />
+      <section className="casmec-table-card">
+        <div className="casmec-table-heading">
+          <div>
+            <span>MY MEDICAL RECORDS</span>
+            <h3>Visit history</h3>
+          </div>
+          <small>{dashboard.records.length} RECORDS</small>
+        </div>
+        <div className="casmec-record-list">
+          {dashboard.records.length === 0 ? (
+            <p className="casmec-empty">No medical records have been added yet.</p>
+          ) : dashboard.records.map((record) => (
+            <article key={record.id}>
+              <div>
+                <span>{record.visitDate}</span>
+                <h4>{record.diagnosis}</h4>
+                <p>{record.doctorName} · {record.specialization}</p>
+              </div>
+              <p><strong>Findings</strong>{record.findings}</p>
+              <p><strong>Notes</strong>{record.notes || "No additional notes."}</p>
+              {record.followUps && <p><strong>Follow-up</strong>{record.followUps}</p>}
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function AppointmentsView({ appointments }) {
+  return (
+    <DataTable
+      title="Appointments"
+      columns={["Patient", "Doctor", "Schedule", "Reason", "Status"]}
+      rows={appointments.map((appointment) => [
+        appointment.patientName,
+        appointment.doctorName,
+        appointment.scheduledAt,
+        appointment.reason,
+        appointment.status,
+      ])}
+      statusColumn={4}
+    />
+  );
+}
+
+function Metric({ label, value, note }) {
+  return (
+    <article className="casmec-metric">
+      <span>{label}</span>
+      <strong>{value}</strong>
+      <small>{note}</small>
+    </article>
+  );
+}
+
+function DataTable({ title, columns, rows, statusColumn }) {
+  return (
+    <section className="casmec-table-card">
+      <div className="casmec-table-heading">
+        <div>
+          <span>DATABASE VIEW</span>
+          <h3>{title}</h3>
+        </div>
+        <small>{rows.length} ITEMS</small>
+      </div>
+      <div className="casmec-table-scroll">
+        <table>
+          <thead>
+            <tr>{columns.map((column) => <th key={column}>{column}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.length === 0 ? (
+              <tr><td colSpan={columns.length}>No records to show.</td></tr>
+            ) : rows.map((row, rowIndex) => (
+              <tr key={`${title}-${rowIndex}`}>
+                {row.map((cell, cellIndex) => (
+                  <td key={`${rowIndex}-${cellIndex}`}>
+                    {statusColumn === cellIndex ? (
+                      <span className={`casmec-status status-${String(cell).toLowerCase()}`}>{formatStatus(cell)}</span>
+                    ) : cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+export default function CasmecPortal({ dialogRef, onClose }) {
+  return <PortalDialog dialogRef={dialogRef} onClose={onClose} />;
+}

@@ -1,0 +1,24 @@
+# Jane Rose Marana Tadeo Portfolio
+
+Personal portfolio built with React and Vite.
+
+## Development
+
+```powershell
+npm install
+npm run dev
+```
+
+## Production build
+
+```powershell
+npm run build
+```
+
+The portfolio is deployed with GitHub Pages from the `main` branch.
+
+## CASMEC
+
+The CASMEC desktop application is maintained in the separate
+[CASMEC repository](https://github.com/jrmtadeo/casmec). Its database schema,
+setup instructions, and run script are included there.
