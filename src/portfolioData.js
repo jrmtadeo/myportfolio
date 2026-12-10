@@ -84,6 +84,7 @@ export const projects = [
     technologies: ["Java", "MySQL", "Swing"],
     liveCasmec: true,
     repositoryUrl: "https://github.com/jrmtadeo/casmec",
+    downloadUrl: "https://github.com/jrmtadeo/casmec/releases/download/v1.0.0/casmec-release.zip",
     features: [
       "Role-based Admin / Front Desk, Doctor, and Patient access",
       "Appointment requests and status workflows",

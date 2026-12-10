@@ -278,6 +278,9 @@ function ProjectDialog({ project, dialogRef, onClose, onOpenCasmec }) {
               <a className="dialog-casmec-repository" href={project.repositoryUrl} target="_blank" rel="noreferrer">
                 View CASMEC repository <span aria-hidden="true">↗</span>
               </a>
+              <a className="dialog-casmec-repository" href={project.downloadUrl} download>
+                Download CASMEC + database ZIP <span aria-hidden="true">↓</span>
+              </a>
             </div>
           )}
           <div className="dialog-footer">
