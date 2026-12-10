@@ -123,7 +123,7 @@ export const projects = [
     featured: true,
     description:
       "A functional maternity monitoring platform featuring a web application and mobile application designed to support mothers.",
-    status: "Fully functional, currently undergoing deployment.",
+    status: "Public demo available — real system withheld for privacy pending CHO III handoff.",
     technologies: [
       "React.js",
       "JavaScript",
@@ -134,6 +134,13 @@ export const projects = [
       "Brevo SMTP",
       "Google Analytics",
     ],
+    liveDasmom: true,
+    liveDemoUrl: "https://dasmom-demo.vercel.app/",
+    repositoryUrl: "https://github.com/jrmtadeo/dasmom-demo",
+    demoNote:
+      "This public demo uses fictional data and simulated workflows. It is provided so visitors can explore the interface without exposing patient or operational information.",
+    privacyNote:
+      "The complete DASMOM system is being prepared for handoff to CHO III and is not publicly displayed for privacy and data-protection reasons.",
     features: [
       "Mobile application for mothers",
       "Authentication and user management",

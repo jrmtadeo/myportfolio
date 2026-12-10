@@ -299,6 +299,24 @@ function ProjectDialog({ project, dialogRef, onClose, onOpenCasmec, onOpenPos })
               <p className="dataset-note">{project.demoNote}</p>
             </div>
           )}
+          {project.liveDasmom && (
+            <div className="dialog-block">
+              <h3>PUBLIC DEMO</h3>
+              <p className="dialog-description">{project.demoNote}</p>
+              <p className="privacy-note">{project.privacyNote}</p>
+              <a
+                className="dialog-casmec-button"
+                href={project.liveDemoUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Open DASMOM demo <span aria-hidden="true">↗</span>
+              </a>
+              <a className="dialog-casmec-repository" href={project.repositoryUrl} target="_blank" rel="noreferrer">
+                View demo repository <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
           <div className="dialog-footer">
             <span>JANE ROSE MARANA TADEO / PORTFOLIO</span>
             <button className="dialog-done" type="button" onClick={() => dialogRef.current.close()}>
@@ -390,9 +408,16 @@ export function InterestsSection() {
 
 export function ContactSection() {
   const contactItems = [
-    { label: "EMAIL", placeholder: "Add email address" },
-    { label: "LINKEDIN", placeholder: "Add LinkedIn profile" },
-    { label: "GITHUB", placeholder: "Add GitHub profile" },
+    {
+      label: "EMAIL",
+      value: "jrmtadeo@kld.edu.ph",
+      href: "mailto:jrmtadeo@kld.edu.ph",
+    },
+    {
+      label: "GITHUB",
+      value: "github.com/jrmtadeo",
+      href: "https://github.com/jrmtadeo",
+    },
   ];
 
   return (
@@ -411,14 +436,14 @@ export function ContactSection() {
         </p>
         <div className="contact-placeholders">
           {contactItems.map((item) => (
-            <div className="contact-placeholder" key={item.label}>
+            <a className="contact-placeholder" href={item.href} key={item.label}>
               <span className="contact-label">{item.label}</span>
-              <span className="contact-value">{item.placeholder}</span>
-              <span className="placeholder-mark" aria-hidden="true">+</span>
-            </div>
+              <span className="contact-value">{item.value}</span>
+              <span className="placeholder-mark" aria-hidden="true">↗</span>
+            </a>
           ))}
         </div>
-        <p className="contact-note">CONTACT DETAILS WILL APPEAR HERE WHEN PROVIDED</p>
+        <p className="contact-note">EMAIL / GITHUB</p>
       </div>
     </section>
   );

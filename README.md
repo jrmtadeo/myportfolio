@@ -30,3 +30,12 @@ The restaurant point-of-sale project is maintained in the separate
 PHP application and the `baigrestau.sql` MySQL database dump. The portfolio
 includes a separate interactive UI demo that uses simulated data and does not
 connect to the database.
+
+## DASMOM
+
+The portfolio links to the public
+[DASMOM demo](https://dasmom-demo.vercel.app/) and its
+[demo repository](https://github.com/jrmtadeo/dasmom-demo). The demo uses
+fictional data and simulated workflows. The complete DASMOM system is withheld
+from public display for privacy and data-protection reasons while it is being
+prepared for handoff to CHO III.
