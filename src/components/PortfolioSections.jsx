@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import CasmecPortal from "./CasmecPortal.jsx";
+import PosDemo from "./PosDemo.jsx";
 import { careerInterests, portfolioProfile, projects, skillGroups } from "../portfolioData.js";
 
 function SectionHeading({ number, eyebrow, title, description }) {
@@ -227,7 +228,7 @@ function ProjectCard({ project, onOpen }) {
   );
 }
 
-function ProjectDialog({ project, dialogRef, onClose, onOpenCasmec }) {
+function ProjectDialog({ project, dialogRef, onClose, onOpenCasmec, onOpenPos }) {
   return (
     <dialog
       className="project-dialog"
@@ -283,6 +284,21 @@ function ProjectDialog({ project, dialogRef, onClose, onOpenCasmec }) {
               </a>
             </div>
           )}
+          {project.livePos && (
+            <div className="dialog-block">
+              <h3>INTERACTIVE DEMO</h3>
+              <p className="dialog-description">
+                Explore a portfolio-safe recreation of the POS interface using simulated products, users, discounts, and transactions.
+              </p>
+              <button className="dialog-casmec-button" type="button" onClick={onOpenPos}>
+                Open POS demo <span aria-hidden="true">↗</span>
+              </button>
+              <a className="dialog-casmec-repository" href={project.repositoryUrl} target="_blank" rel="noreferrer">
+                View POS repository <span aria-hidden="true">↗</span>
+              </a>
+              <p className="dataset-note">{project.demoNote}</p>
+            </div>
+          )}
           <div className="dialog-footer">
             <span>JANE ROSE MARANA TADEO / PORTFOLIO</span>
             <button className="dialog-done" type="button" onClick={() => dialogRef.current.close()}>
@@ -299,6 +315,7 @@ export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState(null);
   const dialogRef = useRef(null);
   const casmecDialogRef = useRef(null);
+  const posDialogRef = useRef(null);
 
   const openProject = (project) => {
     setSelectedProject(project);
@@ -308,6 +325,11 @@ export function ProjectsSection() {
   const openCasmec = () => {
     dialogRef.current.close();
     casmecDialogRef.current.showModal();
+  };
+
+  const openPos = () => {
+    dialogRef.current.close();
+    posDialogRef.current.showModal();
   };
 
   return (
@@ -335,8 +357,10 @@ export function ProjectsSection() {
         dialogRef={dialogRef}
         onClose={() => setSelectedProject(null)}
         onOpenCasmec={openCasmec}
+        onOpenPos={openPos}
       />
       <CasmecPortal dialogRef={casmecDialogRef} onClose={() => {}} />
+      <PosDemo dialogRef={posDialogRef} onClose={() => {}} />
     </section>
   );
 }

@@ -71,9 +71,23 @@ export const projects = [
   {
     number: "01",
     title: "POS: Point of Sale System",
-    kicker: "PROCEDURAL PHP",
-    description: "A Point of Sale system developed using procedural PHP.",
-    technologies: ["Procedural PHP"],
+    kicker: "RESTAURANT POS",
+    description:
+      "A restaurant point-of-sale system for managing products, discounts, users, sales, and cashier transactions.",
+    status: "Interactive portfolio demo — simulated data, no database required.",
+    technologies: ["Procedural PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    repositoryUrl: "https://github.com/jrmtadeo/POS",
+    demoNote:
+      "This portfolio demo recreates the POS interface with simulated products, users, discounts, and transactions. It does not connect to a database.",
+    features: [
+      "Cashier checkout and transaction processing",
+      "Product and category management",
+      "Discount management",
+      "User roles and account status controls",
+      "Sales and dashboard reporting",
+      "MySQL-backed records",
+    ],
+    livePos: true,
   },
   {
     number: "02",

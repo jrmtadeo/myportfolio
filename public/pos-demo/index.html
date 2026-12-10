@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baig's - Checkout</title>
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/ready.css">
+  <link rel="stylesheet" href="assets/css/demo.css">
+  <link rel="stylesheet" href="checkout.css">
+  <link href="img/logo.png" rel="icon">
+</head>
+<body>
+  <div class="wrapper">
+    <div class="main-header">
+      <div class="logo-header">
+        <a href="#" class="logo">Checkout</a>
+        <button class="navbar-toggler sidenav-toggler ml-auto" type="button" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <button class="topbar-toggler more"><i class="la la-ellipsis-v"></i></button>
+      </div>
+      <nav class="navbar navbar-header navbar-expand-lg">
+        <div class="container-fluid">
+          <form class="navbar-left navbar-form nav-search mr-md-3" action="">
+            <div class="input-group"><div class="input-group-append"></div></div>
+          </form>
+          <ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle profile-pic" href="#" aria-expanded="false">
+                <img src="img/userbutton.png" alt="User" width="36" class="img-circle">
+                <span>Assalamu Alaykum!</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-wrapper">
+        <div class="user">
+          <div class="photo"><img src="img/logo.png" alt="Baig's"></div>
+          <div class="info">
+            <a href="#" aria-expanded="true">
+              <span>
+                Baig's
+                <span class="user-level">Administrator</span>
+              </span>
+            </a>
+            <div class="clearfix"></div>
+          </div>
+        </div>
+        <ul class="nav">
+          <li class="nav-item" data-page="dashboard"><a href="#"><i class="la la-dashboard"></i><p>Dashboard</p></a></li>
+          <li class="nav-item active" data-page="checkout"><a href="#"><i class="la la-cart-plus"></i><p>Checkout</p></a></li>
+          <li class="nav-item" data-page="products"><a href="#"><i class="la la-cutlery"></i><p>Products</p></a></li>
+          <li class="nav-item" data-page="discounts"><a href="#"><i class="la la-tags"></i><p>Discounts</p></a></li>
+          <li class="nav-item" data-page="users"><a href="#"><i class="la la-users"></i><p>Users</p></a></li>
+          <li class="nav-item" data-page="transactions"><a href="#"><i class="la la-list"></i><p>Transactions</p></a></li>
+          <li class="nav-item" data-page="system"><a href="#"><i class="la la-cogs"></i><p>System</p></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="main-panel">
+      <div class="content">
+        <div class="card">
+          <div class="container">
+            <div class="page-inner" id="page-content"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="discountModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Apply Discount</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-group" id="discount-options"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Checkout</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+        </div>
+        <div class="modal-body">
+          <h6>Selected Items</h6>
+          <ul class="list-group" id="checkout-items"></ul>
+          <div class="form-group mt-3">
+            <label for="paymentMethod">Payment Method</label>
+            <select class="form-control" id="paymentMethod">
+              <option value="cash">Cash</option>
+              <option value="gcash">GCash</option>
+              <option value="paymaya">PayMaya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="amountPaid">Amount Paid</label>
+            <input class="form-control" id="amountPaid" type="number" min="0" step="0.01">
+          </div>
+          <p class="demo-note">Demo only: payment is simulated and no data is saved.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="finalize-payment">Finalize Payment</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Receipt</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+        </div>
+        <div class="modal-body" id="receipt-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/jquery.3.2.1.min.js"></script>
+  <script src="assets/js/bootstrap.min.js"></script>
+  <script src="assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+  <script src="assets/js/ready.min.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
