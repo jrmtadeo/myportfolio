@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/myportfolio/",
+  base: process.env.GITHUB_ACTIONS === "true" ? "/myportfolio/" : "/",
 });

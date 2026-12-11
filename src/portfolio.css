@@ -1741,6 +1741,19 @@ body {
   padding: clamp(34px, 6vw, 72px);
 }
 
+.casmec-password-card {
+  width: min(620px, calc(100% - 32px));
+  margin: auto;
+  background: #fffdf8;
+}
+
+.casmec-loading {
+  margin: auto;
+  padding: 32px;
+  color: #776c60;
+  font-size: 11px;
+}
+
 .casmec-login-card h3 {
   margin: 8px 0 0;
   color: #362b25;
@@ -2055,6 +2068,129 @@ body {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+
+.casmec-form-card {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #e2d8c9;
+  background: #fffdf8;
+}
+
+.casmec-demo-notice {
+  margin: 0 0 14px;
+  color: #776c60;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.casmec-workflow-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.casmec-workflow-form label {
+  display: grid;
+  gap: 6px;
+  color: #362b25;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.casmec-workflow-form input,
+.casmec-workflow-form select,
+.casmec-workflow-form textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px;
+  border: 1px solid #e2d8c9;
+  border-radius: 0;
+  background: #fffdf8;
+  color: #362b25;
+  font: inherit;
+  font-size: 10px;
+}
+
+.casmec-workflow-form textarea {
+  resize: vertical;
+}
+
+.casmec-workflow-form input:focus-visible,
+.casmec-workflow-form select:focus-visible,
+.casmec-workflow-form textarea:focus-visible {
+  outline: 2px solid #973630;
+  outline-offset: 1px;
+}
+
+.casmec-form-wide {
+  grid-column: 1 / -1;
+}
+
+.casmec-workflow-form .casmec-primary {
+  width: 100%;
+  justify-content: center;
+}
+
+.casmec-success {
+  margin: 10px 0 0;
+  color: #29765b;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.casmec-doctor-appointment-list {
+  display: grid;
+  gap: 12px;
+}
+
+.casmec-doctor-appointment-list > article {
+  padding: 14px;
+  border: 1px solid #f1eadf;
+  background: #fdfaf4;
+}
+
+.casmec-doctor-appointment-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.casmec-doctor-appointment-heading h4 {
+  margin: 0;
+  color: #362b25;
+  font-size: 12px;
+}
+
+.casmec-doctor-appointment-heading p,
+.casmec-doctor-appointment-heading > span,
+.casmec-appointment-reason {
+  margin: 5px 0 0;
+  color: #776c60;
+  font-size: 9px;
+}
+
+.casmec-secondary-action {
+  min-height: 36px;
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 1px solid #973630;
+  background: #fffdf8;
+  color: #692623;
+  cursor: pointer;
+  font-size: 9px;
+}
+
+.casmec-secondary-action:hover,
+.casmec-secondary-action:focus-visible {
+  background: #f8e7df;
+}
+
+.casmec-visit-form {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2d8c9;
 }
 
 .casmec-record-list {
@@ -3086,6 +3222,18 @@ body {
   .casmec-dashboard {
     display: block;
     overflow: auto;
+  }
+
+  .casmec-workflow-form {
+    grid-template-columns: 1fr;
+  }
+
+  .casmec-form-wide {
+    grid-column: auto;
+  }
+
+  .casmec-doctor-appointment-heading {
+    flex-direction: column;
   }
 
   .casmec-sidebar {
