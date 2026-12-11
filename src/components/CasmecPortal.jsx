@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 const LOCAL_API_URL = "http://127.0.0.1:8787/api/casmec";
-const API_URL = import.meta.env.VITE_CASMEC_API_URL
-  || (import.meta.env.PROD ? "https://casmec-demo-api.onrender.com/api/casmec" : LOCAL_API_URL);
+const API_URL = import.meta.env.VITE_CASMEC_API_URL || LOCAL_API_URL;
 const DEMO_ACCOUNTS = [
   { role: "Admin / Front Desk", username: "demo_frontdesk", password: "FrontDeskDemo!26" },
   { role: "Doctor", username: "demo_doctor", password: "DoctorDemo!26" },
