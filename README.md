@@ -15,7 +15,9 @@ npm run dev
 npm run build
 ```
 
-The portfolio is deployed with GitHub Pages from the `main` branch.
+The portfolio is built and deployed to GitHub Pages by
+`.github/workflows/deploy-pages.yml` after pushes to `main`. Set the
+repository's Pages source to **GitHub Actions** in **Settings → Pages**.
 
 ## CASMEC
 
