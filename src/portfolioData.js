@@ -94,7 +94,7 @@ export const projects = [
     title: "CASMEC: Hospital Management Record System",
     kicker: "ACADEMIC FINAL PROJECT",
     description: "A hospital management record system developed as an academic final project.",
-    status: "Demo database seeded — hosted API configuration pending.",
+    status: "Live hosted demo — role-based accounts backed by TiDB.",
     technologies: ["Java", "MySQL", "TiDB Cloud", "Swing"],
     liveCasmec: true,
     repositoryUrl: "https://github.com/jrmtadeo/casmec",

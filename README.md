@@ -23,11 +23,11 @@ The CASMEC desktop application is maintained in the separate
 [CASMEC repository](https://github.com/jrmtadeo/casmec). Its database schema,
 setup instructions, and run script are included there.
 
-The portfolio's CASMEC preview is configured for a separate Render API and a
-dedicated TiDB demo database. It includes fictional demo accounts for Admin /
-Front Desk, Doctor, and Patient; do not enter real patient information. The API
-still needs its TiDB connection secrets added in Render before it can serve the
-demo.
+The portfolio's CASMEC preview connects to a separate Render API and dedicated
+TiDB demo database. It includes fictional demo accounts for Admin / Front
+Desk, Doctor, and Patient; do not enter real patient information. The hosted
+API is live at `https://casmec-demo-api.onrender.com`, and each role's demo
+account is backed by the dedicated database.
 
 ## POS
 
