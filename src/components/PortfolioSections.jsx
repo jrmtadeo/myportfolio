@@ -3,6 +3,8 @@ import CasmecPortal from "./CasmecPortal.jsx";
 import PosDemo from "./PosDemo.jsx";
 import { careerInterests, portfolioProfile, projects, skillGroups } from "../portfolioData.js";
 
+const publicAssetUrl = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 function SectionHeading({ number, eyebrow, title, description }) {
   return (
     <div className="section-heading">
@@ -317,6 +319,39 @@ function ProjectDialog({ project, dialogRef, onClose, onOpenCasmec, onOpenPos })
               </a>
             </div>
           )}
+          {project.livePowerBi && (
+            <div className="dialog-block">
+              <h3>DASHBOARD PREVIEW</h3>
+              <figure className="powerbi-preview">
+                <img
+                  src={publicAssetUrl(project.previewImage)}
+                  alt="Supply chain analytics dashboard showing sales, orders, delivery, logistics, and supplier metrics"
+                />
+                <figcaption>Static preview from the Power BI report.</figcaption>
+              </figure>
+            </div>
+          )}
+          {project.livePowerBi && (
+            <div className="dialog-block">
+              <h3>REPORT PAGES</h3>
+              <ul className="dialog-feature-list">
+                {project.reportPages.map((page) => <li key={page}>{page}</li>)}
+              </ul>
+              <h3 className="powerbi-dax-heading">DAX &amp; SEMANTIC MODEL</h3>
+              <p className="dialog-description">
+                The DAX measures and data model are embedded in the Power BI file.
+                Download it and open it in Power BI Desktop to inspect the formulas
+                and interact with the report; this website preview is a screenshot.
+              </p>
+              <a
+                className="dialog-casmec-button"
+                href={publicAssetUrl(project.downloadUrl)}
+                download={project.downloadName}
+              >
+                Download Power BI file <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+          )}
           <div className="dialog-footer">
             <span>JANE ROSE MARANA TADEO / PORTFOLIO</span>
             <button className="dialog-done" type="button" onClick={() => dialogRef.current.close()}>
@@ -360,7 +395,7 @@ export function ProjectsSection() {
       />
 
       <div className="projects-intro-line">
-        <span><span className="status-pulse" /> SIX PROJECTS / ONE LEARNING JOURNEY</span>
+        <span><span className="status-pulse" /> FIVE PROJECTS / ONE LEARNING JOURNEY</span>
         <span>SELECT A CARD TO VIEW DETAILS <i aria-hidden="true">↘</i></span>
       </div>
 

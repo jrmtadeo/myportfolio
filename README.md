@@ -47,3 +47,10 @@ The portfolio links to the public
 fictional data and simulated workflows. The complete DASMOM system is withheld
 from public display for privacy and data-protection reasons while it is being
 prepared for handoff to CHO III.
+
+## Power BI
+
+The portfolio includes a static preview of the Supply Chain Analysis dashboard
+and a downloadable Power BI report at
+`public/power-bi/11726 (3) (2).pbix`. Open the report in Power BI Desktop to
+interact with its pages and inspect the embedded DAX measures and data model.

@@ -110,14 +110,6 @@ export const projects = [
   },
   {
     number: "03",
-    title: "Furever Home: Pet Adoption Website",
-    kicker: "ACADEMIC PROJECT",
-    description: "A pet adoption website developed as an academic project.",
-    status: "Not deployed.",
-    technologies: ["PHP", "HTML", "CSS"],
-  },
-  {
-    number: "04",
     title: "DASMOM: Maternity Monitoring System for CHO III",
     kicker: "FEATURED PROJECT",
     featured: true,
@@ -155,13 +147,25 @@ export const projects = [
     ],
   },
   {
-    number: "05",
+    number: "04",
     title: "Supply Chain Analysis Dashboard",
     kicker: "POWER BI DASHBOARD",
     description:
       "An interactive Power BI dashboard analyzing supply chain performance using an online mock dataset.",
     technologies: ["Microsoft Power BI", "DAX", "Online mock dataset"],
     datasetNote: "Dataset: mock data obtained online.",
+    livePowerBi: true,
+    previewImage: "power-bi/supply-chain-dashboard.png",
+    downloadUrl: "power-bi/11726%20(3)%20(2).pbix",
+    downloadName: "11726 (3) (2).pbix",
+    reportPages: [
+      "Dataset Overview",
+      "Product Classification",
+      "Demand Forecast",
+      "Supplier Evaluation Matrix",
+      "Logistics KPI Scorecard",
+      "Scale Performance ref",
+    ],
     features: [
       "Data cleaning and preparation",
       "DAX calculations and operations",
@@ -173,7 +177,7 @@ export const projects = [
     ],
   },
   {
-    number: "06",
+    number: "05",
     title: "Upcoming Game Project",
     kicker: "",
     status: "Coming Soon.",

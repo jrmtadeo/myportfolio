@@ -2280,6 +2280,30 @@ body {
   letter-spacing: 0.14em;
 }
 
+.powerbi-preview {
+  margin: 14px 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(135, 174, 197, 0.2);
+  background: rgba(3, 10, 15, 0.72);
+}
+
+.powerbi-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.powerbi-preview figcaption {
+  padding: 9px 12px;
+  color: #91a8b8;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.dialog-block h3.powerbi-dax-heading {
+  margin-top: 24px;
+}
+
 .dialog-block .project-tags {
   margin-top: 13px;
   padding-top: 0;
