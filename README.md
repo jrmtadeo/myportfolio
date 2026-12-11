@@ -23,6 +23,10 @@ The CASMEC desktop application is maintained in the separate
 [CASMEC repository](https://github.com/jrmtadeo/casmec). Its database schema,
 setup instructions, and run script are included there.
 
+The portfolio's CASMEC preview uses a separate hosted API and a dedicated
+TiDB demo database. It includes fictional demo accounts for Admin / Front Desk,
+Doctor, and Patient; do not enter real patient information.
+
 ## POS
 
 The restaurant point-of-sale project is maintained in the separate

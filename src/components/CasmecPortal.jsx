@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from "react";
 
-const API_URL = "http://127.0.0.1:8787/api/casmec";
+const LOCAL_API_URL = "http://127.0.0.1:8787/api/casmec";
+const API_URL = import.meta.env.VITE_CASMEC_API_URL
+  || (import.meta.env.PROD ? "https://casmec-demo-api.onrender.com/api/casmec" : LOCAL_API_URL);
+const DEMO_ACCOUNTS = [
+  { role: "Admin / Front Desk", username: "demo_frontdesk", password: "FrontDeskDemo!26" },
+  { role: "Doctor", username: "demo_doctor", password: "DoctorDemo!26" },
+  { role: "Patient", username: "demo_patient", password: "PatientDemo!26" },
+];
 
 function formatStatus(status) {
   return status.toLowerCase().replaceAll("_", " ");
@@ -86,7 +93,8 @@ function PortalDialog({ dialogRef, onClose }) {
           </div>
           <div className="casmec-header-actions">
             <span className={`casmec-api-status${apiOnline ? " is-online" : ""}`}>
-              <i /> {apiOnline === null ? "CHECKING MYSQL" : apiOnline ? "MYSQL CONNECTED" : "API OFFLINE"}
+              <i />
+              {apiOnline === null ? "CHECKING DATABASE" : apiOnline ? "DATABASE CONNECTED" : "API OFFLINE"}
             </span>
             {session && (
               <button type="button" onClick={signOut}>Sign out</button>
@@ -103,11 +111,11 @@ function PortalDialog({ dialogRef, onClose }) {
               <span className="casmec-overline">LIVE DATABASE PREVIEW</span>
               <h2 id="casmec-dialog-title">A secure view of<br />clinic operations.</h2>
               <p>
-                Sign in with a role-specific account to see real data from the MySQL-backed CASMEC system.
+                Sign in with a role-specific account to explore the hosted CASMEC demo database.
               </p>
               <div className="casmec-feature-line">
                 <span>ROLE-BASED ACCESS</span>
-                <span>MYSQL 9</span>
+                <span>MYSQL-COMPATIBLE</span>
                 <span>LIVE RECORDS</span>
               </div>
             </section>
@@ -115,7 +123,20 @@ function PortalDialog({ dialogRef, onClose }) {
             <section className="casmec-login-card">
               <span className="casmec-overline">WELCOME BACK</span>
               <h3>Sign in to CASMEC</h3>
-              <p>Use the account you created in the CASMEC desktop app.</p>
+              <p>Choose a public demo account. These accounts use fictional sample data only.</p>
+              <div className="casmec-demo-grid">
+                {DEMO_ACCOUNTS.map((account) => (
+                  <button
+                    key={account.username}
+                    type="button"
+                    onClick={() => setCredentials({ username: account.username, password: account.password })}
+                  >
+                    <span>{account.role}</span>
+                    <strong>{account.username}</strong>
+                    <small>Password: {account.password}</small>
+                  </button>
+                ))}
+              </div>
 
               <form onSubmit={signIn}>
                 <label>
@@ -178,7 +199,7 @@ function CasmecDashboard({ user, dashboard, onSignOut }) {
           <div>
             <span className="casmec-overline">LIVE {roleLabel.toUpperCase()} VIEW</span>
             <h2>Welcome back, {user.displayName}</h2>
-            <p>Values below are read directly from the CASMEC database.</p>
+            <p>Values below are read directly from the CASMEC demo database.</p>
           </div>
           <button type="button" onClick={onSignOut}>Sign out</button>
         </div>
