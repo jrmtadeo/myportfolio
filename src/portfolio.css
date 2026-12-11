@@ -1891,9 +1891,16 @@ body {
   text-align: left;
 }
 
+.casmec-sidebar nav button:hover,
+.casmec-sidebar nav button:focus-visible,
 .casmec-sidebar nav button.is-active {
   background: #973630;
   color: #fff;
+}
+
+.casmec-sidebar nav button:focus-visible {
+  outline: 2px solid #fffdf8;
+  outline-offset: 2px;
 }
 
 .casmec-sidebar p {

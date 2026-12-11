@@ -180,17 +180,70 @@ function CasmecDashboard({ user, dashboard, onSignOut }) {
     DOCTOR: "Doctor",
     PATIENT: "Patient",
   }[user.role];
+  const sections = {
+    ADMIN_FRONTDESK: [
+      { id: "overview", label: "Overview" },
+      { id: "appointments", label: "Appointments" },
+      { id: "patients", label: "Patient registry" },
+      { id: "doctors", label: "Doctors" },
+    ],
+    DOCTOR: [
+      { id: "overview", label: "Overview" },
+      { id: "appointments", label: "Appointments" },
+    ],
+    PATIENT: [
+      { id: "overview", label: "Overview" },
+      { id: "appointments", label: "Appointments" },
+      { id: "records", label: "My records" },
+    ],
+  }[user.role];
+  const [activeSection, setActiveSection] = useState("overview");
+
+  const renderSection = () => {
+    if (user.role === "ADMIN_FRONTDESK") {
+      if (activeSection === "appointments") {
+        return <AppointmentsView appointments={dashboard.appointments} />;
+      }
+      if (activeSection === "patients") {
+        return <PatientRegistryView patients={dashboard.patients} />;
+      }
+      if (activeSection === "doctors") {
+        return <DoctorsView doctors={dashboard.doctors} />;
+      }
+      return <AdminView dashboard={dashboard} />;
+    }
+
+    if (user.role === "DOCTOR") {
+      return activeSection === "appointments"
+        ? <AppointmentsView appointments={dashboard.appointments} />
+        : <DoctorOverview appointments={dashboard.appointments} />;
+    }
+
+    if (activeSection === "appointments") {
+      return <AppointmentsView appointments={dashboard.appointments} />;
+    }
+    if (activeSection === "records") {
+      return <PatientRecordsView records={dashboard.records} />;
+    }
+    return <PatientView dashboard={dashboard} />;
+  };
 
   return (
     <div className="casmec-dashboard">
       <aside className="casmec-sidebar">
         <span className="casmec-role">{roleLabel.toUpperCase()}</span>
-        <nav>
-          <button className="is-active" type="button">Overview</button>
-          <button type="button">Appointments</button>
-          {user.role === "ADMIN_FRONTDESK" && <button type="button">Patient registry</button>}
-          {user.role === "ADMIN_FRONTDESK" && <button type="button">Doctors</button>}
-          {user.role === "PATIENT" && <button type="button">My records</button>}
+        <nav aria-label={`${roleLabel} dashboard`}>
+          {sections.map((section) => (
+            <button
+              key={section.id}
+              className={activeSection === section.id ? "is-active" : ""}
+              type="button"
+              aria-current={activeSection === section.id ? "page" : undefined}
+              onClick={() => setActiveSection(section.id)}
+            >
+              {section.label}
+            </button>
+          ))}
         </nav>
         <p>Role-based access<br />MySQL-backed records</p>
       </aside>
@@ -205,11 +258,25 @@ function CasmecDashboard({ user, dashboard, onSignOut }) {
           <button type="button" onClick={onSignOut}>Sign out</button>
         </div>
 
-        {user.role === "ADMIN_FRONTDESK" && <AdminView dashboard={dashboard} />}
-        {user.role === "DOCTOR" && <AppointmentsView appointments={dashboard.appointments} />}
-        {user.role === "PATIENT" && <PatientView dashboard={dashboard} />}
+        {renderSection()}
       </main>
     </div>
+  );
+}
+
+function DoctorOverview({ appointments }) {
+  const requestedCount = appointments.filter((appointment) => appointment.status === "REQUESTED").length;
+  const confirmedCount = appointments.filter((appointment) => appointment.status === "CONFIRMED").length;
+
+  return (
+    <>
+      <div className="casmec-metrics">
+        <Metric label="Appointments" value={appointments.length} note="Assigned to you" />
+        <Metric label="Requested" value={requestedCount} note="Awaiting review" />
+        <Metric label="Confirmed" value={confirmedCount} note="Scheduled visits" />
+      </div>
+      <AppointmentsView appointments={appointments} />
+    </>
   );
 }
 
@@ -225,23 +292,35 @@ function AdminView({ dashboard }) {
       </div>
       <AppointmentsView appointments={dashboard.appointments} />
       <div className="casmec-data-grid">
-        <DataTable
-          title="Patient registry"
-          columns={["Patient", "Username", "Date of birth", "Phone"]}
-          rows={dashboard.patients.map((patient) => [
-            patient.fullName,
-            patient.username,
-            patient.dateOfBirth || "Not set",
-            patient.phone || "Not set",
-          ])}
-        />
-        <DataTable
-          title="Doctor accounts"
-          columns={["Doctor", "Specialization"]}
-          rows={dashboard.doctors.map((doctor) => [doctor.displayName, doctor.specialization])}
-        />
+        <PatientRegistryView patients={dashboard.patients} />
+        <DoctorsView doctors={dashboard.doctors} />
       </div>
     </>
+  );
+}
+
+function PatientRegistryView({ patients }) {
+  return (
+    <DataTable
+      title="Patient registry"
+      columns={["Patient", "Username", "Date of birth", "Phone"]}
+      rows={patients.map((patient) => [
+        patient.fullName,
+        patient.username,
+        patient.dateOfBirth || "Not set",
+        patient.phone || "Not set",
+      ])}
+    />
+  );
+}
+
+function DoctorsView({ doctors }) {
+  return (
+    <DataTable
+      title="Doctor accounts"
+      columns={["Doctor", "Specialization"]}
+      rows={doctors.map((doctor) => [doctor.displayName, doctor.specialization])}
+    />
   );
 }
 
@@ -249,32 +328,38 @@ function PatientView({ dashboard }) {
   return (
     <>
       <AppointmentsView appointments={dashboard.appointments} />
-      <section className="casmec-table-card">
-        <div className="casmec-table-heading">
-          <div>
-            <span>MY MEDICAL RECORDS</span>
-            <h3>Visit history</h3>
-          </div>
-          <small>{dashboard.records.length} RECORDS</small>
-        </div>
-        <div className="casmec-record-list">
-          {dashboard.records.length === 0 ? (
-            <p className="casmec-empty">No medical records have been added yet.</p>
-          ) : dashboard.records.map((record) => (
-            <article key={record.id}>
-              <div>
-                <span>{record.visitDate}</span>
-                <h4>{record.diagnosis}</h4>
-                <p>{record.doctorName} · {record.specialization}</p>
-              </div>
-              <p><strong>Findings</strong>{record.findings}</p>
-              <p><strong>Notes</strong>{record.notes || "No additional notes."}</p>
-              {record.followUps && <p><strong>Follow-up</strong>{record.followUps}</p>}
-            </article>
-          ))}
-        </div>
-      </section>
+      <PatientRecordsView records={dashboard.records} />
     </>
+  );
+}
+
+function PatientRecordsView({ records }) {
+  return (
+    <section className="casmec-table-card">
+      <div className="casmec-table-heading">
+        <div>
+          <span>MY MEDICAL RECORDS</span>
+          <h3>Visit history</h3>
+        </div>
+        <small>{records.length} RECORDS</small>
+      </div>
+      <div className="casmec-record-list">
+        {records.length === 0 ? (
+          <p className="casmec-empty">No medical records have been added yet.</p>
+        ) : records.map((record) => (
+          <article key={record.id}>
+            <div>
+              <span>{record.visitDate}</span>
+              <h4>{record.diagnosis}</h4>
+              <p>{record.doctorName} · {record.specialization}</p>
+            </div>
+            <p><strong>Findings</strong>{record.findings}</p>
+            <p><strong>Notes</strong>{record.notes || "No additional notes."}</p>
+            {record.followUps && <p><strong>Follow-up</strong>{record.followUps}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
 
